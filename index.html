@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chino Signal Desk · Pilot</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&family=Red+Hat+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <div>
+      <h1><span class="dot"></span>Chino Signal Desk <span class="tag">Pilot v0.1</span></h1>
+      <p>Trigger-based outbound for Chino.io: real accounts, real triggers, compliance gate, human approval, CRM-ready. Built by Pedro Balloni.</p>
+    </div>
+    <div class="hdr-r">
+      <button id="run" class="primary">Run today’s scan</button>
+      <div class="safe">Pilot mode: nothing is sent automatically.</div>
+    </div>
+  </div>
+  <nav class="wrap tabs" role="tablist">
+    <button class="tab on" data-tab="desk">Desk</button>
+    <button class="tab" data-tab="arch">Architecture &amp; security</button>
+    <button class="tab" data-tab="crm">CRM queue &amp; audit log</button>
+  </nav>
+</header>
+
+<main>
+<!-- DESK -->
+<section id="desk" class="view on">
+  <div class="wrap">
+    <div class="clock" id="clock"></div>
+    <div class="pipe" id="pipe"></div>
+    <div class="kpis" id="kpis"></div>
+  </div>
+  <div class="wrap main">
+    <section class="board">
+      <div class="bh">
+        <h2>Accounts ranked by score</h2>
+        <label class="sub">Market
+          <select id="flt"><option value="all">All</option><option value="IT">Italy</option><option value="DE">Germany</option><option value="US">Non-EU</option></select>
+        </label>
+      </div>
+      <table><thead><tr><th>Account</th><th>Trigger</th><th>Channel</th><th>Score</th></tr></thead>
+      <tbody id="rows"><tr><td colspan="4" class="empty">Press “Run today’s scan” to pull signals.</td></tr></tbody></table>
+    </section>
+    <aside class="det" id="det"><p class="sub">Select an account to open its brief, contacts, sequence and compliance gate.</p></aside>
+  </div>
+</section>
+
+<!-- ARCHITECTURE -->
+<section id="arch" class="view">
+  <div class="wrap">
+    <h2 class="h2">How the system is built</h2>
+    <p class="lede">Eight modules, each with one job, the data it may hold and who can touch it. Personal data enters only after the compliance gate and a human approval.</p>
+    <div class="flow" id="flow"></div>
+    <div class="zones">
+      <div class="zone"><b>Zone A · Public signals</b><p>Company-level facts from public sources. No personal data. Kept 12 months.</p></div>
+      <div class="zone warn"><b>Zone B · Prospect data</b><p>Name, role, business email, LinkedIn URL. Legal basis logged per contact. Kept 12 months after last touch, then deleted.</p></div>
+      <div class="zone ok"><b>Zone C · Customer data</b><p>Only after a meeting is booked; owned by the AE in the CRM under Chino’s retention policy.</p></div>
+    </div>
+    <h3 class="h3">Components</h3>
+    <div class="scroll"><table class="spec" id="spec"></table></div>
+    <h3 class="h3">Security controls</h3>
+    <div class="ctrls" id="ctrls"></div>
+    <h3 class="h3">What the SDR does, and what goes to others</h3>
+    <div class="ctrls" id="roles"></div>
+  </div>
+</section>
+
+<!-- CRM -->
+<section id="crm" class="view">
+  <div class="wrap">
+    <div class="row2"><h2 class="h2">CRM queue <span class="sub" id="qn">(0)</span></h2>
+      <div class="btns"><button id="csv">Download HubSpot CSV</button><button id="copyjson">Copy JSON</button><button id="reset" class="ghost">Reset pilot</button></div></div>
+    <div class="scroll"><table class="spec" id="queue"></table></div>
+    <h2 class="h2" style="margin-top:28px">Audit log</h2>
+    <p class="sub">Every approval, rejection, consent and suppression is recorded with time and user, so any message can be traced back.</p>
+    <div class="scroll"><table class="spec" id="audit"></table></div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap foot">
+  Signals are real public news as of 8–9 Dec 2026, with links on every account. Drafts, scores and policy are a pilot for Chino’s legal and sales teams to review. Existing Chino customers are excluded. Not legal advice.
+</footer>
+
+<script src="data/accounts.js"></script>
+<script src="data/rules.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
